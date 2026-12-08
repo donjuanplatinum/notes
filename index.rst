@@ -3,6 +3,13 @@ DonjuanPlatinum
 我是DonjuanPlatinum
 这是我的
 
+.. raw:: html
+
+   <audio controls loop preload="none" style="width: min(100%, 28rem); margin: 0.75rem 0;">
+     <source src="shenghuazhiye.flac" type="audio/flac">
+     您的浏览器不支持 FLAC 音频播放。
+   </audio>
+
 - `Github <https://github.com/donjuanplatinum>`_
 
 - `Mail <donjuan@barrensea.org>`_
