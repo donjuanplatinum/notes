@@ -6,7 +6,6 @@ emacs
    eww
    gdb
    dired
-   wanderlust
    elisp
    eaf
    gptel
@@ -17,5 +16,4 @@ emacs
    vterm
    calc
    specpdl
-   structure
    intervals

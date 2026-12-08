@@ -21,6 +21,7 @@ $$
 - 均值帽: $\bar{x}$ -> \bar{x}
 - 共轭: $\overline{z}$ -> \overline{z}
 - 共轭转置: $A^\dagger$ -> A^\dagger
+- 同余: $a \equiv b$ -> a \equiv b
 - 波浪帽: $\tilde{C}_t$ -> \tilde{C}_t
 - 哈达玛乘积: $\odot$ -> \odot
 - 直和: $\oplus$ -> \oplus
@@ -96,6 +97,7 @@ y_t = C h_t + D x_t
 - $\lambda$ -> \lambda
 - $\sigma$ -> \sigma
 - $\Delta$ -> \Delta
+- $\delta$ -> \delta
 - $\pi$ -> \pi
 - $\psi$ -> \psi
 - $\phi$ -> \phi

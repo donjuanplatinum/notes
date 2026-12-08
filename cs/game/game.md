@@ -65,3 +65,33 @@ Client
 不知为何 gentoo的cdda会提示ncurses错误
 所以使用chroot一个archlinux环境游玩
 同时复制/usr/share/locales/zh_CN 到arch 里面有cdda的中文
+## Melonloader
+MelonLoader是Unity游戏使用的第三方Mod加载器
+
+比如Muse Dash/舞萌就可以用.
+
+工作流程为:
+
+```
+Muse Dash.exe -> Unity RT -> MelonLoader
+                                -> Mono /IL2CPP
+```
+
+对于Unity的介绍 请看`dbg/dotnet.md`
+
+
+> **注意 如果游戏是wine运行的windows游戏 那么你仍然应该使用linux的melonloader并在wine环境变量加入**
+
+```
+WINEDLLOVERRIDES="version=n,b" %command%
+```
+
+这是因为 wine有一套windows dll的**兼容实现**, 这里 `version = n,b`代表 native优先 否则回退到wine的builtin.
+
+因为MelonLoader有自己的`version.dll`,所以我们不应该使用wine的兼容实现
+
+然后注意 我们需要安装donet runtime 6.0 但是wine默认会去用我们linux的 所以我们需要用环境变量取消掉系统的.
+
+```
+env -u DOTNET_ROOT -u DOTNET_ROOT_X64 -u DOTNET_ROOT_X86 -u COREHOST_TRACE WINEDLLOVERRIDES="version=n,b" %command%
+```

@@ -191,3 +191,42 @@ Translator充当object server并参与hurd的分布式vfs. 它通常会导出文
 `settrans`命令就是将translator注册到特定文件系统节点的命令.
 
 
+## scheduler
+调度器
+
+### preempt
+抢占
+
+>**注意, 与Linux内核不同的是, 目前Mach不完全支持抢占**
+
+具体原因可以看这封我与Samuel的邮件:
+
+```
+Supporting kernel preemption means being much more careful in the kernel
+code. The question is what such preemption could help for against
+the added complexity in the kernel, when most of the OS features are
+actually implemented in userland, where preemption is supported.
+
+Samuel
+
+```
+
+具体来说: 我们首先应该回到这个问题 **为什么需要抢占?**
+
+抢占是为了让 **正在内核态运行的任务可以被更高优先级的任务而抢占** 也就是说 内核态不易位置必须一直运行.
+
+我们来比较成本与收益:
+
+如果GNU Mach要支持抢占 那么内核中的自旋锁要变得可抢占 而且要处理锁持有时被抢占的情况
+
+这样的话整个内核需要重构大部分代码.
+
+最重要的是 **Mach的OS特性在用户态,用户态本来就支持抢占**
+
+所以内核态抢占的成本与收益可能并不客观.
+
+
+### eventcount
+定义于`eventcount.c`与`eventcount.h`.
+
+

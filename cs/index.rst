@@ -3,7 +3,9 @@
 
 .. toctree::
    :maxdepth: 99
-	      
+
+   kernel
+   hurd/index
    linux/index
    docker_images/images
    error/error
@@ -33,7 +35,6 @@
    dl/index
    system/index
    coq
-   hurd/index
    cuda
    ee
-   
+   loongarch/index

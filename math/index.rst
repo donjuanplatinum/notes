@@ -8,3 +8,5 @@
    funcs
    comb
    ana
+   proba
+   theory

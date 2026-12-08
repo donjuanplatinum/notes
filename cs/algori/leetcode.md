@@ -80,6 +80,103 @@ impl Solution {
 ```
 
 
+### 3105. 最长的严格递增或递减子数组
+```
+算术评级: 2
+第 392 场周赛
+Q1
+ 同步题目状态
+
+1217
+相关标签
+premium lock icon
+相关企业
+给你一个整数数组 nums 。
+
+返回数组 nums 中 严格递增 或 严格递减 的最长非空子数组的长度。
+
+ 
+
+示例 1：
+
+输入：
+let nums: Vec<i32> = vec![1, 4, 3, 3, 2];
+
+
+输出：2
+
+解释：
+
+nums 中严格递增的子数组有[1]、[2]、[3]、[3]、[4] 以及 [1,4] 。
+
+nums 中严格递减的子数组有[1]、[2]、[3]、[3]、[4]、[3,2] 以及 [4,3] 。
+
+因此，返回 2 。
+
+示例 2：
+
+输入：
+let nums: Vec<i32> = vec![3, 3, 3, 3];
+
+
+输出：1
+
+解释：
+
+nums 中严格递增的子数组有 [3]、[3]、[3] 以及 [3] 。
+
+nums 中严格递减的子数组有 [3]、[3]、[3] 以及 [3] 。
+
+因此，返回 1 。
+
+示例 3：
+
+输入：
+let nums: Vec<i32> = vec![3, 2, 1];
+
+
+输出：3
+
+解释：
+
+nums 中严格递增的子数组有 [3]、[2] 以及 [1] 。
+
+nums 中严格递减的子数组有 [3]、[2]、[1]、[3,2]、[2,1] 以及 [3,2,1] 。
+
+因此，返回 3 。
+
+ 
+
+提示：
+
+1 <= nums.length <= 50
+1 <= nums[i] <= 50
+```
+#### 题解
+这是个很经典的双指针问题 我们维护左指针`l`作为 递增或递减的左边界 维护`inc_mx`与`dec_mx`作为增与减的最大长度.
+
+```rust
+impl Solution {
+    pub fn longest_monotonic_subarray(nums: Vec<i32>) -> i32 {
+        if nums.len() == 0 {return 0;}
+        let (mut inc,mut dec,mut mx) = (1,1,1);
+        for r in 1..nums.len() {
+            if nums[r] > nums[r-1] {
+                inc += 1;
+                dec = 1;
+            } else if nums[r] < nums[r-1] {
+                dec += 1;
+                inc = 1;
+            } else {
+                inc = 1;
+                dec = 1;
+            }
+            mx = mx.max(inc).max(dec);
+        }
+        mx
+    }
+}
+```
 ## 滑动窗口
 滑动窗口其实是双指针的子集. 因为窗口的两端是两个指针 ,只不过这个指针之间的距离是不变的.
 
@@ -8408,6 +8505,262 @@ impl Solution {
             min = min.min(prices[idx]);
         }
         mx
+    }
+}
+```
+## 3693. 爬楼梯 II
+```
+算术评级: 3
+第 166 场双周赛
+Q2
+ 同步题目状态
+
+1560
+premium lock icon
+相关企业
+提示
+你正在爬一个有 n + 1 级台阶的楼梯，台阶编号从 0 到 n。
+
+你还得到了一个长度为 n 的 下标从 1 开始 的整数数组 costs，其中 costs[i] 是第 i 级台阶的成本。
+
+从第 i 级台阶，你 只能 跳到第 i + 1、i + 2 或 i + 3 级台阶。从第 i 级台阶跳到第 j 级台阶的成本定义为： costs[j] + (j - i)2
+
+你从第 0 级台阶开始，初始 cost = 0。
+
+返回到达第 n 级台阶所需的 最小 总成本。
+
+ 
+
+示例 1:
+
+输入：
+let n: i32 = 4;
+let costs: Vec<i32> = vec![1, 2, 3, 4];
+
+
+输出：13
+
+解释：
+
+一个最优路径是 0 → 1 → 2 → 4
+
+跳跃	成本计算	成本
+0 → 1	costs[1] + (1 - 0)2 = 1 + 1	2
+1 → 2	costs[2] + (2 - 1)2 = 2 + 1	3
+2 → 4	costs[4] + (4 - 2)2 = 4 + 4	8
+因此，最小总成本为 2 + 3 + 8 = 13
+
+示例 2:
+
+输入：
+let n: i32 = 4;
+let costs: Vec<i32> = vec![5, 1, 6, 2];
+
+
+输出：11
+
+解释：
+
+一个最优路径是 0 → 2 → 4
+
+跳跃	成本计算	成本
+0 → 2	costs[2] + (2 - 0)2 = 1 + 4	5
+2 → 4	costs[4] + (4 - 2)2 = 2 + 4	6
+因此，最小总成本为 5 + 6 = 11
+
+示例 3:
+
+输入：
+let n: i32 = 3;
+let costs: Vec<i32> = vec![9, 8, 3];
+
+
+输出：12
+
+解释：
+
+最优路径是 0 → 3，总成本 = costs[3] + (3 - 0)2 = 3 + 9 = 12
+
+ 
+
+提示:
+
+1 <= n == costs.length <= 105
+1 <= costs[i] <= 104
+ 
+
+```
+### 题解
+是个动态规划问题:
+
+- dp[j] = costs[j - 1] + min(dp[j-1] + 1,dp[j-2] + 4,dp[j-3] + 9)
+
+```rust
+impl Solution {
+    pub fn climb_stairs(n: i32, costs: Vec<i32>) -> i32 {
+        let n = n as usize;
+        let mut dp = vec![0;n + 1];
+        for i in 1..n + 1{
+                        let mut best = dp[i - 1] + 1;
+
+            if i >= 2 {
+                best = best.min(dp[i - 2] + 4);
+            }
+
+            if i >= 3 {
+                best = best.min(dp[i - 3] + 9);
+            }
+            dp[i] = costs[i-1] + best;
+        }
+        dp[n]
+    }
+}
+```
+## 3789. 采购的最小花费
+```
+算术评级: 4
+第 482 场周赛
+Q2
+ 同步题目状态
+
+1580
+相关标签
+premium lock icon
+相关企业
+提示
+给你五个整数 cost1, cost2, costBoth, need1 和 need2。
+
+有三种类型的物品可以购买：
+
+类型 1 的物品花费 cost1，并仅满足类型 1 的需求 1 个单位。
+类型 2 的物品花费 cost2，并仅满足类型 2 的需求 1 个单位。
+类型 3 的物品花费 costBoth，同时满足类型 1 和类型 2 的需求各 1 个单位。
+你需要购买足够的物品，使得：
+
+满足类型 1 的总需求 至少 为 need1。
+满足类型 2 的总需求 至少 为 need2。
+返回满足这些需求的 最小 可能总花费。
+
+ 
+
+示例 1：
+
+输入： cost1 = 3, cost2 = 2, costBoth = 1, need1 = 3, need2 = 2
+
+输出： 3
+
+解释：
+
+购买 3 个类型 3 的物品，总花费为 3 * 1 = 3，此时类型 1 的总需求满足 3（>= need1 = 3），类型 2 的总需求满足 3（>= need2 = 2）。
+任何其他有效的购买方案都会花费更多，因此最小总花费为 3。
+
+示例 2：
+
+输入： cost1 = 5, cost2 = 4, costBoth = 15, need1 = 2, need2 = 3
+
+输出： 22
+
+解释：
+
+购买 need1 = 2 个类型 1 的物品和 need2 = 3 个类型 2 的物品，总花费为 2 * 5 + 3 * 4 = 10 + 12 = 22。
+任何其他有效的购买方案都会花费更多，因此最小总花费为 22。
+
+示例 3：
+
+输入： cost1 = 5, cost2 = 4, costBoth = 15, need1 = 0, need2 = 0
+
+输出： 0
+
+解释：
+
+由于不需要任何物品（need1 = need2 = 0），因此无需购买，总花费为 0。
+
+ 
+
+提示：
+
+1 <= cost1, cost2, costBoth <= 106
+0 <= need1, need2 <= 109
+```
+### 题解
+其实这题应该是贪心 但是我仍然给出 **会超时** 的 DP.
+
+#### DP
+我们令F(i,j)为 cost1为i,cost2为j的最小花费.
+
+那么
+
+```
+F(i,j) = min(F(i-1,j) + cost1,F(i,j-1) + cost2,F(i-1,j-1) + costBoth)
+```
+
+然后边界有点特殊:
+
+- F(0,0)是0
+- F(i,0)为 i * min(cost1,costboth)
+- F(0,j)为 j * min(cost2,costboth)
+
+所以递归搜索代码为:
+
+```rust
+use std::collections::HashMap;
+impl Solution {
+    pub fn minimum_cost(cost1: i32, cost2: i32, cost_both: i32, need1: i32, need2: i32) -> i64 {
+        let mut cache = HashMap::new();
+        let (cost1, cost2, cost_both, need1, need2) = (
+            cost1 as _,
+            cost2 as _,
+            cost_both as _,
+            need1 as _,
+            need2 as _,
+        );
+        m_cost(need1, need2, cost1, cost2, cost_both,&mut cache) as i64
+    }
+}
+pub fn m_cost(i: i64, j: i64, cost1: i64, cost2: i64, cost_both: i64,cache: &mut HashMap<(i64,i64),i64>) -> i64 {
+    if let Some(&res) = cache.get(&(i,j)) {
+        return res;
+    }
+    if i == 0 && j == 0 {
+        return 0;
+    }
+    if i == 0 {
+        return j * cost2.min(cost_both);
+    }
+    if j == 0 {
+        return i * cost1.min(cost_both);
+    }
+    let res = (m_cost(i - 1, j, cost1, cost2, cost_both,cache) + cost1)
+        .min(m_cost(i, j - 1, cost1, cost2, cost_both,cache) + cost2)
+        .min(m_cost(i - 1, j - 1, cost1, cost2, cost_both,cache) + cost_both);
+    cache.insert((i,j), res);
+    res
+}
+```
+
+#### 贪心
+```
+impl Solution {
+    pub fn minimum_cost(
+        cost1: i32,
+        cost2: i32,
+        cost_both: i32,
+        need1: i32,
+        need2: i32,
+    ) -> i64 {
+        let (c1, c2, cb) =
+            (cost1 as i64, cost2 as i64, cost_both as i64);
+        let (n1, n2) = (need1 as i64, need2 as i64);
+
+        let common = n1.min(n2);
+        let extra = (n1 - n2).abs();
+
+        common * cb.min(c1 + c2)
+            + if n1 > n2 {
+                extra * cb.min(c1)
+            } else {
+                extra * cb.min(c2)
+            }
     }
 }
 ```
